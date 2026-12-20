@@ -19,11 +19,14 @@ Tại vị trí start + 0x46 cho phép lấy dữ liệu lần lượt tai  các
 Sau đó chương trình sẽ chạy syscall (nếu như rax không phải là 0x3b)
 ### 2 IDEA
 ___________________________________________________________________________________________________________________________________________________________________________________________
-Bước 1: mprotect cho một địa chỉ không bị ảnh hưởng bới ASLR
+#### Bước 1: 
+mprotect cho một địa chỉ không bị ảnh hưởng bới ASLR
 mprotect(0x400000,0x100,7) -->  0x0000000000400000 0x0000000000401000 0x0000000000000000 rwx
 
 đồng thời overwrite rbp -> 0x400b00 , rip -> 0x40010b để chạy lại sys_read
-Bước 2:  lap lai va ghi de len rw_section
+
+#### Bước 2: 
+Lặp laị và ghi đè lên rw_section
 
 <img width="508" height="116" alt="image" src="https://github.com/user-attachments/assets/0aa647b9-6c7f-40ef-bd29-d37e000326c1" />
 
