@@ -49,7 +49,7 @@ asm
 
 <img width="644" height="280" alt="image" src="https://github.com/user-attachments/assets/27d8969c-ca78-4636-ac73-260ba3d98d79" />
 
-Và overwrite rip mới để nhảy đến 0x400a00
+Và overwrite rip mới để nhảy đến 0x400a00 để thực thi shell code 
 
 <img width="644" height="280" alt="image" src="https://github.com/user-attachments/assets/cb780a5a-14cf-4f02-ad33-af40f391f146" />
 
