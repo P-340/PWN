@@ -1,4 +1,5 @@
 ### 1 REVERSE 
+___________________________________________________________________________________________________________________________________________________________________________________________
 
 <img width="351" height="289" alt="Screenshot from 2026-12-20 23-18-02" src="https://github.com/user-attachments/assets/d47de102-aaba-400d-9ef5-3eaa0b8fa8ae" />
 
@@ -17,7 +18,7 @@ Tại vị trí start + 0x46 cho phép lấy dữ liệu lần lượt tai  các
 
 Sau đó chương trình sẽ chạy syscall (nếu như rax không phải là 0x3b)
 ### 2 IDEA
-
+___________________________________________________________________________________________________________________________________________________________________________________________
 Bước 1: mprotect cho một địa chỉ không bị ảnh hưởng bới ASLR
 mprotect(0x400000,0x100,7) -->  0x0000000000400000 0x0000000000401000 0x0000000000000000 rwx
 
@@ -37,3 +38,19 @@ asm
     xor rsi,rsi
     syscall
 '''
+
+<img width="644" height="280" alt="image" src="https://github.com/user-attachments/assets/99dd22c7-2ccf-4d14-ab66-26c6d9d0bd64" />
+
+
+Đồng thời ghi b'/bin/sh' lên địa chỉ 0x400a40 và overwrite rip mới để nhảy đến 0x400a00
+
+<img width="644" height="280" alt="image" src="https://github.com/user-attachments/assets/27d8969c-ca78-4636-ac73-260ba3d98d79" />
+
+<img width="644" height="280" alt="image" src="https://github.com/user-attachments/assets/cb780a5a-14cf-4f02-ad33-af40f391f146" />
+
+
+YAY , ta đã có shell !!!
+<img width="986" height="146" alt="image" src="https://github.com/user-attachments/assets/1979f416-b3fd-4dcc-a9c2-253b57de225e" />
+
+
+
