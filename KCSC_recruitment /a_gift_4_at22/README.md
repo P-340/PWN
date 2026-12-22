@@ -3,9 +3,9 @@ ________________________________________________________________________________
 
 <img width="351" height="289" alt="Screenshot from 2026-12-20 23-18-02" src="https://github.com/user-attachments/assets/d47de102-aaba-400d-9ef5-3eaa0b8fa8ae" />
 
-- Ta thấy hàm sys_read cho phép nhập vào 0x200 bytes
+- Ta thấy hàm sys_read cho phép nhập vào 0x200 bytes 
 
-- Tiếp đến là debug đông ,ta thấy đươc :
+- Bật gdb lên ta thấy đươc :
 
 <img width="667" height="556" alt="image" src="https://github.com/user-attachments/assets/6d29109f-897b-4183-9d6e-4608eea0f2ce" />
 
