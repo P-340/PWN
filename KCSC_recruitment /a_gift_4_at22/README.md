@@ -11,10 +11,13 @@ ________________________________________________________________________________
 
 - Tại vị trí start + 0x46 cho phép lấy dữ liệu lần lượt tai  các vị trí trong buffer để truyền vào rdi,rsi,rdx,ax(DWORD của rax):
 
-    0x40102e <_start+46>:	mov    rdi,QWORD PTR [rbp-0x13]
-    0x401032 <_start+50>:	mov    rsi,QWORD PTR [rbp-0x37]
-    0x401036 <_start+54>:	mov    rdx,QWORD PTR [rbp-0x83]
-    0x40103d <_start+61>:	mov    ax,WORD PTR [rbp-0xcc]
+      0x40102e <_start+46>:	mov    rdi,QWORD PTR [rbp-0x13]
+
+      0x401032 <_start+50>:	mov    rsi,QWORD PTR [rbp-0x37]
+
+      0x401036 <_start+54>:	mov    rdx,QWORD PTR [rbp-0x83]
+
+      0x40103d <_start+61>:	mov    ax,WORD PTR [rbp-0xcc]
 
 - Sau đó chương trình sẽ chạy syscall (nếu như rax không phải là 0x3b)
 ### 2 IDEA
