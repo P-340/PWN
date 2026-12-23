@@ -29,6 +29,7 @@ ________________________________________________________________________________
 - Vậy nên ta sẽ phải stack pivot cho nó đến gần với vùng stack có địa chị libc để trong vòng 0x40 có thể leak được libc
 - Đầu tiên mình sẽ leak Canary
 
+
 Bước 1 :
 - Leak canary :
 
@@ -73,7 +74,8 @@ Bước 4 :
 
 -  Loop về read,tại đây rsi = rax = rw_section ---> ghi dữ liêu vào trong rw section 
 
-  <img width="852" height="240" alt="image" src="https://github.com/user-attachments/assets/7611dbc7-2ef6-4c32-adc1-525e7d8957b4" />
+  <img width="482" height="137" alt="image" src="https://github.com/user-attachments/assets/c6aed2a7-8ade-4093-a426-2404a51525ed" />
+
   <img width="852" height="240" alt="image" src="https://github.com/user-attachments/assets/fa5c3315-11f6-4f95-af0c-3d372ec530c4" /> 
 
 - Read các ROPgadget cần thiết vào trong rw section
@@ -83,5 +85,5 @@ Bước 4 :
   <img width="852" height="371" alt="image" src="https://github.com/user-attachments/assets/a99bca7a-bd94-4246-8d92-d83dfc38ccf8" />
 
 - Chay tiếp và ta sẽ thực thi được /bin/sh
--__- YAYYYYYYYYYY ta đã có shell (cô ấy :(( )
+-__- YAYYYYYYYYYY ta đã có shell (trái tim cô ấy :(( )
   <img width="809" height="371" alt="image" src="https://github.com/user-attachments/assets/271858ed-9816-465d-976e-662e9bf0253e" />
