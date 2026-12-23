@@ -20,15 +20,15 @@ ________________________________________________________________________________
 
 <img width="805" height="274" alt="image" src="https://github.com/user-attachments/assets/a0981dc4-2f32-4a84-9a6a-d471177a2696" />
   
-- Vậy nên hướng đi sẽ là sẽ mở mprotect cho một section -> ghi shell code vào trong hàm đó -> nhảy rip đến thực thi shellcode 
+- Vậy nên ta sẽ sẽ mprotect cho một section-> ghi shell code vào trong vùng đó -> ghi đè rip ,thực thi shellcode 
 
-#### Bước 1: mprotect(0x400000,0x100,7)
+#### Bước 1: mprotect(0x400000,0x10,7)
 - Ta nhập payload vào buffer như sau 
 
   <img width="660" height="638" alt="Screenshot from 2026-12-23 16-17-42" src="https://github.com/user-attachments/assets/2dd4f0e1-7cc2-4eab-b925-6d38f5232fcb" />
 
 
-- Với buffer như vậy thì chương trình sẽ lấy rdi = 0x400000, rsi = 0x10, rdx = 7, ax = 0x0a
+- Với buffer như vậy thì chương trình sẽ lấy rdi = 0x400000, rsi = 0x10, rdx = 7, ax = 0x0a và thực thi mprotect(0x400000,0x10,7)
 lưu ý : - rdi bắt buộc phải là địa chỉ đầu tiên của một vùng địa chỉ thì 
         - Đăt rsi = 0x10 không phải vì chỉ cần thực thi một vùng 0x10 bytes, mà là nếu để vậy thì khi mprotect vẫn có thể cấp quyền write và execute cho cả trang
 
