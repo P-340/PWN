@@ -50,7 +50,7 @@ lưu ý : - rdi bắt buộc phải là địa chỉ đầu tiên của một v�
 
 - Đồng thời ghi b'/bin/sh' lên địa chỉ 0x400a40 
 
-<img width="644" height="280" alt="image" src="https://github.com/user-attachments/assets/27d8969c-ca78-4636-ac73-260ba3d98d79" />
+<img width="724" height="310" alt="image" src="https://github.com/user-attachments/assets/7a162275-f856-4645-bfde-39ead6aa7ed9" />
 
 - Và overwrite rip mới để nhảy đến 0x400a00 để thực thi shell code 
 
