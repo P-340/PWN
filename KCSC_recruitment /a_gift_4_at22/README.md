@@ -3,36 +3,44 @@ ________________________________________________________________________________
 
 <img width="351" height="289" alt="Screenshot from 2026-12-20 23-18-02" src="https://github.com/user-attachments/assets/d47de102-aaba-400d-9ef5-3eaa0b8fa8ae" />
 
-- Ta thấy hàm sys_read cho phép nhập vào 0x200 bytes 
+- Ta thấy hàm sys_read cho phép ta nhập 0x200 bytes vào buffer  --> buffer overflow
 
-- Bật gdb lên ta thấy đươc :
+- Đọc asm của hàm start ta thấy được :
 
-<img width="667" height="556" alt="image" src="https://github.com/user-attachments/assets/6d29109f-897b-4183-9d6e-4608eea0f2ce" />
+<img width="440" height="362" alt="image" src="https://github.com/user-attachments/assets/42e020b3-d75a-4229-b431-07097a48a3fb" />
 
-- Tại vị trí start + 0x46 cho phép lấy dữ liệu lần lượt tai  các vị trí trong buffer để truyền vào rdi,rsi,rdx,ax(DWORD của rax):
-
-      0x40102e <_start+46>:	mov    rdi,QWORD PTR [rbp-0x13]
-
-      0x401032 <_start+50>:	mov    rsi,QWORD PTR [rbp-0x37]
-
-      0x401036 <_start+54>:	mov    rdx,QWORD PTR [rbp-0x83]
-
-      0x40103d <_start+61>:	mov    ax,WORD PTR [rbp-0xcc]
-
+- Ngay sau hàm sys_write ại vị trí start + 0x46 cho phép lấy dữ liệu lần lượt tai các giả trị tại lần lượt vị trí rbp-0x13,rbp-0x37,rbp-0x83,rbp-0xcc để truyền vào các thanh ghi rdi,rsi,rdx,ax(DWORD của rax 
 - Sau đó chương trình sẽ chạy syscall (nếu như rax không phải là 0x3b)
+----> Nghĩa là ở đây ta có thể nhập payload vao để thao túng các thanh ghi bằng cách đặt đúng giá trị cần để chạy syscall 
 ### 2 IDEA
 ___________________________________________________________________________________________________________________________________________________________________________________________
-#### Bước 1: 
-- mprotect cho một địa chỉ không bị ảnh hưởng bới ASLR
-- mprotect(0x400000,0x100,7) -->  0x0000000000400000 0x0000000000401000 0x0000000000000000 rwx
-đồng thời overwrite rbp -> 0x400b00 , rip -> 0x40010b để chạy lại sys_read
+- Hướng đi của ta sẽ là ghi shellcode vào một vùng rwx section thế nhưng lại không có môt vùng nào như vậy
+  <img width="805" height="274" alt="image" src="https://github.com/user-attachments/assets/a0981dc4-2f32-4a84-9a6a-d471177a2696" />
+  
+- Vậy nên hướng đi sẽ là sẽ mở mprotect cho một section -> ghi shell code vào trong hàm đó -> nhảy rip đến thực thi shellcode 
 
-#### Bước 2: 
-- Loop để read vào địa chỉ 0x400a00
+#### Bước 1: mprotect(0x400000,0x100,7)
+- Ta nhập payload vào buffer như sau 
+  <img width="670" height="639" alt="image" src="https://github.com/user-attachments/assets/9cdc156b-a18c-40f3-9ee3-745fd08878fc" />
 
-<img width="508" height="116" alt="image" src="https://github.com/user-attachments/assets/0aa647b9-6c7f-40ef-bd29-d37e000326c1" />
+- Với buffer như vậy thì chương trình sẽ lấy rdi = 0x400000, rsi = 0x10, rdx = 7, ax = 0x0a
+lưu ý : - rdi bắt buộc phải là địa chỉ đầu tiên của một vùng địa chỉ thì 
+        - Đăt rsi = 0x10 không phải vì chỉ cần thực thi một vùng 0x10 bytes, mà là nếu để vậy thì khi mprotect vẫn có thể cấp quyền write và execute cho cả trang
 
---> Hiện tại rbp đang = 0x400b00 nên ta sẽ nhập shellcode vao địa chỉ 0x400a00
+<img width="1296" height="154" alt="image" src="https://github.com/user-attachments/assets/77292173-464d-46f8-b08d-259d5122a3f3" />
+ 
+#### Bước 2:
+- Sau khi đã có một vùng rwx section, ta sẽ chọn 0x400a00 là nơi ghi shell code
+- Nhìn vào trong sys_read ta thấy
+
+  <img width="540" height="92" alt="image" src="https://github.com/user-attachments/assets/0254240d-3f54-4db9-ba3a-fff86b3e476e" />
+
+- rsi = rbp-0x100 vậy nên trước đó trong pay load bước 1 ta đã phải ghi đè rbp thành 0x400b00 rồi
+  
+<img width="447" height="435" alt="image" src="https://github.com/user-attachments/assets/5dfcc237-7f66-43e4-99fd-3c8877114802" />
+
+
+- Tiến hành nhập shellcode vao địa chỉ 0x400a00
 
     mov rdi,0x0000000000400a40
     mov rax, 0x3b
