@@ -7,7 +7,7 @@ ________________________________________________________________________________
 
 - Đọc asm của hàm start ta thấy được :
 
-<img width="440" height="362" alt="image" src="https://github.com/user-attachments/assets/42e020b3-d75a-4229-b431-07097a48a3fb" />
+<img width="479" height="397" alt="image" src="https://github.com/user-attachments/assets/8dc8ecb2-186c-45fe-948f-fc1628f9121d" />
 
 - Ngay sau hàm sys_write ại vị trí start + 0x46 cho phép lấy dữ liệu lần lượt tai các giả trị tại lần lượt vị trí rbp-0x13,rbp-0x37,rbp-0x83,rbp-0xcc để truyền vào các thanh ghi rdi,rsi,rdx,ax
   
@@ -25,7 +25,8 @@ ________________________________________________________________________________
 #### Bước 1: mprotect(0x400000,0x100,7)
 - Ta nhập payload vào buffer như sau 
 
-  <img width="670" height="639" alt="image" src="https://github.com/user-attachments/assets/9cdc156b-a18c-40f3-9ee3-745fd08878fc" />
+  <img width="660" height="638" alt="Screenshot from 2026-12-23 16-17-42" src="https://github.com/user-attachments/assets/2dd4f0e1-7cc2-4eab-b925-6d38f5232fcb" />
+
 
 - Với buffer như vậy thì chương trình sẽ lấy rdi = 0x400000, rsi = 0x10, rdx = 7, ax = 0x0a
 lưu ý : - rdi bắt buộc phải là địa chỉ đầu tiên của một vùng địa chỉ thì 
@@ -41,8 +42,7 @@ lưu ý : - rdi bắt buộc phải là địa chỉ đầu tiên của một v�
 
 - rsi = rbp-0x100 vậy nên trước đó trong pay load bước 1 ta đã phải ghi đè rbp thành 0x400b00 rồi
   
-<img width="447" height="435" alt="image" src="https://github.com/user-attachments/assets/5dfcc237-7f66-43e4-99fd-3c8877114802" />
-
+  <img width="490" height="474" alt="image" src="https://github.com/user-attachments/assets/9944608f-0a2a-477b-99f8-5c020394850a" />
 
 - Tiến hành nhập shellcode vao địa chỉ 0x400a00
 
