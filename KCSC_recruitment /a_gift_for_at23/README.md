@@ -1,28 +1,37 @@
 ### 1 FIND BUG
 
-- Hàm main:
+- Chúng ta có hàm main:
 
 <img width="569" height="121" alt="image" src="https://github.com/user-attachments/assets/e41c3c5d-9e0c-4c4d-b429-32a83a5393e5" />
 
-- Hàm gift:
+- Va hàm gift:
 
-<img width="576" height="504" alt="image" src="https://github.com/user-attachments/assets/adfab913-baa1-4701-bf32-220f041dd07c" />
+<img width="437" height="384" alt="image" src="https://github.com/user-attachments/assets/56dcd36d-4b0b-42d4-b8e9-02d6907eb8d4" />
 
-- Ta có bug buffer overflow 
-- Ở đây luồng ghi đè sẽ cho phép nhập 2 :
-  + Lần 1 là có thể ghi đè thoải mái khi v1 nằm ở [rbp - 0x28] == 0, sau đó sẽ là  ++v1
-  + Lần 2 khi v1 đã >=1 thì sẽ thoát khỏi vòng lặp và quay lại main đồng thời kiểm tra canary
 
-- Checksec ta thấy 
+---> bug buffer overflow 
+- Ở đây bên trong hàm gift có một biến v1=0, vòng lặp sẽ kiểm tra v1 <= 1 ---> nghĩa là có thể nhập payload 2 lần:
+  + Lần 1 là có thể ghi đè thoải mái khi v1 nằm ở [rbp - 0x28] == 0 nên ta có thể tận dụng lân này để đi leak các đia chỉ 
+  + Lần 2 khi v1 =1 thì sẽ thoát khỏi vòng lặp và quay lại main đồng thời kiểm tra canary --> loop về main 
+
+- Checksec ta thấy :
 
 <img width="811" height="204" alt="image" src="https://github.com/user-attachments/assets/d5f272ad-784d-4318-aac0-41597acf2f5c" />
 
-### 2 Idea 
-Ta sẽ đi leak lần lượt canary , exe, stack, libc -> syscall thực thi system("/bin/sh")
-Bước 1 :
-- Leak canary : 
+### 2 IDEA
+____________________________________________________________________________________________________________________________________________________________________________
 
-<img width="1296" height="325" alt="image" src="https://github.com/user-attachments/assets/d5274ea2-9e5b-4525-aa2e-78729a90f252" />
+- Hướng đi của ta sẽ là leak được libc để thực thi system("/bin/sh")
+- Nhưng khi nhìn lại bên trong stack thi bên trong phạm vi có thể leak không hề có một địa chỉ libc nào
+
+   <img width="489" height="357" alt="image" src="https://github.com/user-attachments/assets/b245f0e9-4e54-4f0c-8c58-644fcd389ee5" />
+
+- Vậy nên ta sẽ phải stack pivot cho nó đến gần với vùng stack có địa chị l leak lần luợt Canary 
+
+Bước 1 :
+- Đầu tiên ta Leak canary trước:
+
+<img width="837" height="208" alt="image" src="https://github.com/user-attachments/assets/4b3d2f6d-4d5a-498d-b893-f5f6e3221934" />
 
 - Loop trở về main với việc ghi đè 1 byte vào rip 
 
@@ -76,5 +85,3 @@ Bước 4 :
 - Chay tiếp và ta sẽ thực thi được /bin/sh
 - YAYYYYYYYYYY ta đã có shell (cô ấy :(( )
   <img width="809" height="371" alt="image" src="https://github.com/user-attachments/assets/271858ed-9816-465d-976e-662e9bf0253e" />
-
-   
