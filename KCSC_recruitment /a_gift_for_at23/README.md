@@ -1,5 +1,5 @@
 ### 1 FIND BUG
-
+____________________________________________________________________________________________________________________________________________________________________________
 - Chúng ta có hàm main:
 
 <img width="569" height="121" alt="image" src="https://github.com/user-attachments/assets/e41c3c5d-9e0c-4c4d-b429-32a83a5393e5" />
@@ -26,31 +26,33 @@ ________________________________________________________________________________
 
    <img width="489" height="357" alt="image" src="https://github.com/user-attachments/assets/b245f0e9-4e54-4f0c-8c58-644fcd389ee5" />
 
-- Vậy nên ta sẽ phải stack pivot cho nó đến gần với vùng stack có địa chị l leak lần luợt Canary 
+- Vậy nên ta sẽ phải stack pivot cho nó đến gần với vùng stack có địa chị libc để trong vòng 0x40 có thể leak được libc
+- Đầu tiên mình sẽ leak Canary
 
 Bước 1 :
-- Đầu tiên ta Leak canary trước:
+- Leak canary :
 
 <img width="837" height="208" alt="image" src="https://github.com/user-attachments/assets/4b3d2f6d-4d5a-498d-b893-f5f6e3221934" />
 
-- Loop trở về main với việc ghi đè 1 byte vào rip 
+- Ghi đè 1 byte của địa chỉ rip đang trỏ đến là địa chỉ ngay sau hàm gift, Thay đổi địa chỉ trỏ đến sau hàm gift thành địa chỉ main
 
-<img width="1296" height="285" alt="image" src="https://github.com/user-attachments/assets/0a81d7a0-aa24-477e-a8d1-b8b66e165c5a" />
+<img width="717" height="154" alt="image" src="https://github.com/user-attachments/assets/665965bd-299f-4abe-bdcd-0aaf8d38f66c" />
 
 chương trình sẽ tiếp tục chạy lại về main
 Bước 2 :
-- Leak exe :
-
+- Ở ta cần leak thêm exe để chút nữa ta loop lại về hàm read của gift ở bên trong dễ hơn 
+- Nhập payload để Leak exe :
+- 
 <img width="1296" height="265" alt="image" src="https://github.com/user-attachments/assets/798ea502-0265-4a95-98c5-86410a294fad" />
 <img width="803" height="194" alt="image" src="https://github.com/user-attachments/assets/ee07d8df-776f-45be-b11f-605b153544c4" />
 
-- Loop trở về main với việc ghi đè 1 byte vào rip 
+-  tiếp tục Loop trở về main với việc ghi đè 1 byte vào rip 
 
 <img width="939" height="286" alt="image" src="https://github.com/user-attachments/assets/feca433e-19fd-4214-a249-e5a71766c4d9" />
 
 chương trình sẽ tiếp tục chạy lại về main
 Bước 3 :
-- Leak stack :
+- Tiếp theo ta Leak nốt stack để stack pivot :
 
   <img width="959" height="521" alt="image" src="https://github.com/user-attachments/assets/2a77a87d-4bcc-42c0-ad32-a4ba72f06779" />
   <img width="811" height="163" alt="image" src="https://github.com/user-attachments/assets/d8eb2ac3-0963-4064-8733-9c8c6062c130" />
@@ -68,7 +70,7 @@ Bước 3 :
   <img width="1093" height="256" alt="image" src="https://github.com/user-attachments/assets/6ad4b3cf-3b1a-40d4-b6b0-f922929942d9" />
 
 Bước 4 :
-- leak libc :
+- Sau khi stack pivot xong ta đã có thể leak được libc :
 
   <img width="1110" height="300" alt="image" src="https://github.com/user-attachments/assets/042b3587-c4d7-491b-a574-e30b79d637d8" />
   <img width="809" height="200" alt="image" src="https://github.com/user-attachments/assets/c9c9348c-39c9-4a7f-862d-d46042f37ddf" />
@@ -83,5 +85,5 @@ Bước 4 :
   <img width="852" height="371" alt="image" src="https://github.com/user-attachments/assets/a99bca7a-bd94-4246-8d92-d83dfc38ccf8" />
 
 - Chay tiếp và ta sẽ thực thi được /bin/sh
-- YAYYYYYYYYYY ta đã có shell (cô ấy :(( )
+-__- YAYYYYYYYYYY ta đã có shell (cô ấy :(( )
   <img width="809" height="371" alt="image" src="https://github.com/user-attachments/assets/271858ed-9816-465d-976e-662e9bf0253e" />
