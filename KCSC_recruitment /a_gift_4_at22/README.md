@@ -46,8 +46,7 @@ lưu ý : - rdi bắt buộc phải là địa chỉ đầu tiên của một v�
 
 - Tiến hành nhập shellcode vao địa chỉ 0x400a00
 
-<img width="644" height="280" alt="image" src="https://github.com/user-attachments/assets/99dd22c7-2ccf-4d14-ab66-26c6d9d0bd64" />
-
+<img width="724" height="310" alt="image" src="https://github.com/user-attachments/assets/3a619823-29a5-4e86-a52c-cee1ef72a5e1" />
 
 - Đồng thời ghi b'/bin/sh' lên địa chỉ 0x400a40 
 
