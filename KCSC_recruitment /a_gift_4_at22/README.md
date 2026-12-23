@@ -9,18 +9,22 @@ ________________________________________________________________________________
 
 <img width="440" height="362" alt="image" src="https://github.com/user-attachments/assets/42e020b3-d75a-4229-b431-07097a48a3fb" />
 
-- Ngay sau hàm sys_write ại vị trí start + 0x46 cho phép lấy dữ liệu lần lượt tai các giả trị tại lần lượt vị trí rbp-0x13,rbp-0x37,rbp-0x83,rbp-0xcc để truyền vào các thanh ghi rdi,rsi,rdx,ax(DWORD của rax 
+- Ngay sau hàm sys_write ại vị trí start + 0x46 cho phép lấy dữ liệu lần lượt tai các giả trị tại lần lượt vị trí rbp-0x13,rbp-0x37,rbp-0x83,rbp-0xcc để truyền vào các thanh ghi rdi,rsi,rdx,ax
+  
 - Sau đó chương trình sẽ chạy syscall (nếu như rax không phải là 0x3b)
+
 ----> Nghĩa là ở đây ta có thể nhập payload vao để thao túng các thanh ghi bằng cách đặt đúng giá trị cần để chạy syscall 
 ### 2 IDEA
 ___________________________________________________________________________________________________________________________________________________________________________________________
 - Hướng đi của ta sẽ là ghi shellcode vào một vùng rwx section thế nhưng lại không có môt vùng nào như vậy
-  <img width="805" height="274" alt="image" src="https://github.com/user-attachments/assets/a0981dc4-2f32-4a84-9a6a-d471177a2696" />
+
+<img width="805" height="274" alt="image" src="https://github.com/user-attachments/assets/a0981dc4-2f32-4a84-9a6a-d471177a2696" />
   
 - Vậy nên hướng đi sẽ là sẽ mở mprotect cho một section -> ghi shell code vào trong hàm đó -> nhảy rip đến thực thi shellcode 
 
 #### Bước 1: mprotect(0x400000,0x100,7)
 - Ta nhập payload vào buffer như sau 
+
   <img width="670" height="639" alt="image" src="https://github.com/user-attachments/assets/9cdc156b-a18c-40f3-9ee3-745fd08878fc" />
 
 - Với buffer như vậy thì chương trình sẽ lấy rdi = 0x400000, rsi = 0x10, rdx = 7, ax = 0x0a
