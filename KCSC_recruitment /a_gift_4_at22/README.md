@@ -46,13 +46,6 @@ lưu ý : - rdi bắt buộc phải là địa chỉ đầu tiên của một v�
 
 - Tiến hành nhập shellcode vao địa chỉ 0x400a00
 
-    mov rdi,0x0000000000400a40
-    mov rax, 0x3b
-    xor rdx,rdx
-    xor rsi,rsi
-    syscall
-
-
 <img width="644" height="280" alt="image" src="https://github.com/user-attachments/assets/99dd22c7-2ccf-4d14-ab66-26c6d9d0bd64" />
 
 
