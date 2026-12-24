@@ -151,5 +151,6 @@ payload +=p64(canary_leak)
   <img width="852" height="371" alt="image" src="https://github.com/user-attachments/assets/a99bca7a-bd94-4246-8d92-d83dfc38ccf8" />
 
 - Chay tiếp và ta sẽ thực thi được /bin/sh
+
 -__- YAYYYYYYYYYY ta đã có shell (trái tim cô ấy :(( )
   <img width="809" height="371" alt="image" src="https://github.com/user-attachments/assets/271858ed-9816-465d-976e-662e9bf0253e" />
