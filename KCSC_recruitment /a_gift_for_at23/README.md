@@ -40,6 +40,7 @@ Bước 1 :
 <img width="717" height="154" alt="image" src="https://github.com/user-attachments/assets/665965bd-299f-4abe-bdcd-0aaf8d38f66c" />
 
 chương trình sẽ tiếp tục chạy lại về main
+
 Bước 2 :
 - Ở ta cần leak thêm exe để chút nữa ta loop lại về hàm read của gift ở bên trong dễ hơn 
 - Nhập payload để Leak exe :
@@ -58,8 +59,8 @@ Bước 3 :
 
 - Chương trình chay đến leave,ret , ta  Stack pivot về một vùng địa chỉ gần với nơi có đia chỉ libc trong khu vực 0x40 byte được ghi
 
+<img width="867" height="332" alt="image" src="https://github.com/user-attachments/assets/a0faeb67-b955-4103-ada0-a719104182eb" />
 
-<img width="529" height="204" alt="image" src="https://github.com/user-attachments/assets/2276cb26-ad31-4879-b8e7-cd005a6f4537" />
 
 Đồng thời ghi đè để loop về hàm main 
   
@@ -76,9 +77,9 @@ Bước 4 :
 
   <img width="482" height="137" alt="image" src="https://github.com/user-attachments/assets/c6aed2a7-8ade-4093-a426-2404a51525ed" />
 
-  <img width="852" height="240" alt="image" src="https://github.com/user-attachments/assets/fa5c3315-11f6-4f95-af0c-3d372ec530c4" /> 
+  <img width="782" height="218" alt="image" src="https://github.com/user-attachments/assets/703f15d0-c4c2-4b76-a2b4-27cdddd6d780" />
 
-- Read các ROPgadget cần thiết vào trong rw section
+- Nhập  các ROPgadget cần thiết vào trong rw section
 
 - Ta có lần lượt pop rsi(cho bằng 0), pop rdi(cho bằng địa chỉ chứa /bin/sh), pop rax(cho bằng 0x3b)
 
